@@ -39,7 +39,9 @@ The cube $X\in\mathbb{C}^{N_{\mathrm{rx}}\times M\times N}$ (RADIal: 16 Ã— 256 Ã
 2. **Shared-mask spectral pruning.** In tile $b$, the $k_b=\lceil\rho_b n_b\rceil$ positions with the highest energy over all receive channels are kept in *all* channels, which preserves the cross-channel phase. The mask is sent as the shorter of a bitmap with $n_b$ bits and a list of the kept positions. It costs at most $1/N_{\mathrm{rx}}$ bpcs.
 3. **Noise-referenced dithered quantization.** The step follows a robust estimate of the tile's noise level, not its largest coefficient. The encoder sends the integer $i$, and the decoder reconstructs $\widehat z$ with the same dither from a shared seed:
 
-   $$\widehat\sigma_b^2=\frac{\mathrm{median}|Z_b|^2}{2\ln 2},\qquad \Delta_b=\widehat\sigma_b\,2^{6-q_b},\qquad i=\mathrm{round}\!\left(\tfrac{z}{\Delta_b}+d\right),\qquad \widehat z=\Delta_b(i-d),\quad d\sim\mathcal U[-\tfrac12,\tfrac12).$$
+   ```math
+   \widehat\sigma_b^2=\frac{\mathrm{median}|Z_b|^2}{2\ln 2},\qquad \Delta_b=\widehat\sigma_b\,2^{6-q_b},\qquad i=\mathrm{round}\!\left(\tfrac{z}{\Delta_b}+d\right),\qquad \widehat z=\Delta_b(i-d),\quad d\sim\mathcal U[-\tfrac12,\tfrac12).
+   ```
 
 4. **Noise filling.** The decoder fills pruned positions with circular complex Gaussian noise of power $P_b$, the mean power of the pruned coefficients. This keeps the CA-CFAR background level in expectation. Filling with zeros instead depresses the reference cells and creates hundreds of false peaks per map.
 5. **Power matching.** Dither adds the known power $\Delta_b^2/6$ to every kept coefficient, so kept background cells can stand out as false peaks. The decoder therefore scales each kept position to lower its channel-averaged power by $\max(0,\Delta_b^2/6-2\rho_bP_b)$. This needs no extra bits.
@@ -47,7 +49,7 @@ The cube $X\in\mathbb{C}^{N_{\mathrm{rx}}\times M\times N}$ (RADIal: 16 Ã— 256 Ã
 
 ### 1.2 Policy and budget rule
 
-- **Iterations and actions.** Every tile starts at $(\rho,q)=(1,5)$. Over 12 iterations the actor picks, for all tiles in parallel, one of 21 joint actions: $\Delta\rho\in\{0,\pm0.01,\pm0.05,\pm0.20\}$ and $\Delta q\in\{-1,0,1\}$. Values are clipped to $\rho\in[0.03,1]$ and $q\in[4,7]$, and actions that clip to the same result are masked.
+- **Iterations and actions.** Every tile starts at $(\rho,q)=(1,5)$. Over 12 iterations the actor picks, for all tiles in parallel, one of 21 joint actions: $`\Delta\rho\in\{0,\pm0.01,\pm0.05,\pm0.20\}`$ and $`\Delta q\in\{-1,0,1\}`$. Values are clipped to $\rho\in[0.03,1]$ and $q\in[4,7]$, and actions that clip to the same result are masked.
 - **Features.** The policy sees 26 candidate encoder-side features: tile position, spectral energy and concentration, cube-level variability, five CFAR statistics of the original cube, the current allocation, the remaining iterations, the rate price $\lambda$ and two predicted outcomes. Screening on training data keeps 22 on RADIal and 23 on UWCR. They are standardized and clipped to Â±5.
 - **Networks.** Separate actor and critic, each with one hidden layer of 32 tanh units.
 - **Budget rule.** One trained policy covers all rates through $\lambda$. For a budget $R_{\max}$, the rule evaluates 33 logarithmically spaced prices, takes the lowest one whose rate fits, and scales all $\rho_b$ by one common factor to use the remaining bits. It never lowers $q_b$, because coarser steps cause false peaks.
@@ -56,7 +58,9 @@ The cube $X\in\mathbb{C}^{N_{\mathrm{rx}}\times M\times N}$ (RADIal: 16 Ã— 256 Ã
 
 During training only, both cubes go through the RD detector, and tile $b$ receives
 
-$$r_b=-8m_b-\frac{8N_m}{|\mathcal B|}-\frac{S_b}{3}-\ell_b-w F_b-\frac{W_b}{\kappa}-10\lambda\frac{B_b}{\overline B}-\frac{|\mathcal B|\,\varepsilon_b}{2\|X\|_F^2},$$
+```math
+r_b=-8m_b-\frac{8N_m}{|\mathcal B|}-\frac{S_b}{3}-\ell_b-w F_b-\frac{W_b}{\kappa}-10\lambda\frac{B_b}{\overline B}-\frac{|\mathcal B|\,\varepsilon_b}{2\|X\|_F^2},
+```
 
 where:
 
@@ -68,7 +72,9 @@ where:
 
 PPO uses clip 0.2, per-tile returns and a critic baseline. Each cube of an update gets one price $\lambda$ and six rollouts, with a leave-one-out correction of the advantages. Detection losses are rare, so each update also measures all feasible actions at one random iteration in half of the cubes, with the real codec and detector. The expected measured cost $L_{\mathrm{cost}}$ is added to the loss:
 
-$$L=-L^{\mathrm{clip}}+0.5L_V-\beta\mathcal H+L_{\mathrm{cost}},$$
+```math
+L=-L^{\mathrm{clip}}+0.5L_V-\beta\mathcal H+L_{\mathrm{cost}},
+```
 
 with $\beta$ falling from 0.01 to 0.001. The evaluated policy is a running average of the network weights.
 

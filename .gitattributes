@@ -1,0 +1,7 @@
+# keep every text file unchanged on all platforms: the runners and SHA256SUMS.txt compare file hashes
+* text=auto eol=lf
+*.pt binary
+*.npz binary
+*.gz binary
+*.png binary
+*.pdf binary

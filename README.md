@@ -1,6 +1,6 @@
-# Detection-Aware Compression of Raw FMCW Radar Data Cubes for Multi-Agent Perception
+# Detection-Aware Compression of Raw FMCW Radar Cubes
 
-Danial Dehghani, Seyed Khashayar Modarres, Friedemann Laue, Maximilian Lübke, Norman Franchi. Institute for Smart Electronics and Systems (LITES), FAU Erlangen-Nürnberg. *Under review.*
+Danial Dehghani, Seyed Khashayar Modarres, Friedemann Laue, Maximilian Lübke, Norman Franchi. Institute for Smart Electronics and Systems (LITES), FAU Erlangen-Nürnberg. *Accepted for publication.*
 
 This repository holds the code, the trained policies and the results of the paper, on RADIal and on the UW Camera-Radar dataset (UWCR). A radar sensor shares its raw in-phase and quadrature (IQ) cubes over a rate-limited link, and a remote processor reconstructs them and runs its own detection. The codec is built to preserve the evidence a constant-false-alarm-rate (CFAR) detector needs. A proximal policy optimization (PPO) policy at the transmitter chooses, for every spectral tile, how many coefficients to keep and how finely to quantize them. At run time the policy needs neither feedback from the receiver nor a trained detection network.
 
@@ -400,8 +400,8 @@ Large tables are stored as `.csv.gz`. `pandas.read_csv` reads them directly. Met
 ```bibtex
 @unpublished{dehghani,
   author = {Dehghani, Danial and Modarres, Seyed Khashayar and Laue, Friedemann and L{\"u}bke, Maximilian and Franchi, Norman},
-  title  = {Detection-Aware Compression of Raw {FMCW} Radar Data Cubes for Multi-Agent Perception},
-  note   = {Under review},
+  title  = {Detection-Aware Compression of Raw {FMCW} Radar Cubes},
+  note   = {Accepted for publication},
   year   = {2026}
 }
 ```

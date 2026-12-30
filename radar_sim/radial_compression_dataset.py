@@ -66,6 +66,12 @@ def parse_events(folder, *, allow_truncated_final_event=False, audit=None):
         if p.is_file() and sensor_name in SENSOR_OFFSETS_US:
             records[sensor_name] = {"filename": p, "events": []}
     event_path = folder / (folder.name + "_events_log.rec")
+    # The label producer read complete recordings, and its table drops every radar frame without a camera frame. A recording
+    # downloaded without its video must drop the same frames, or its later label indices point one frame too early. The camera
+    # times are in the event log, so the log stands in for the missing file. Other absent sensors stay absent, as in the ZIPs.
+    camera_file_missing = "camera" not in records
+    if camera_file_missing:
+        records["camera"] = {"filename": event_path, "events": []}
     lines = event_path.read_text(encoding="utf-8").splitlines()
     for line_number, line in enumerate(lines, 1):
         fields = line.split()
@@ -92,6 +98,8 @@ def parse_events(folder, *, allow_truncated_final_event=False, audit=None):
         if len(fields) == 17:
             row.update(offset=int(fields[13]), datasize=int(fields[16]))
         records[sensor_name]["events"].append(row)
+    if camera_file_missing and not records["camera"]["events"]:
+        del records["camera"]
     for sensor_name, value in records.items():
         value["events"] = pd.DataFrame(value["events"])
         table = value["events"]
@@ -194,6 +202,11 @@ class RadialDataset:
                 record_name = f"{folder.name}_frame_{frame:06d}"
                 num_samples = frame_labels.numSample.unique()
                 if len(num_samples) != 1:
+                    empty_rows = frame_labels[["radar_R_m", "radar_A_deg", "radar_D_mps", "laser_X_m", "laser_Y_m"]].eq(-1).all(axis=1)
+                    if empty_rows.any() and not empty_rows.all():  # labelled both "no object" and with an object
+                        audit_rows.append(dict(scene_name=folder.name, frame_in_scene=frame,
+                                               valid=False, reason="contradictory_annotation"))
+                        continue
                     raise ValueError(f"Multiple numSample values at {record_name}")
                 row = dict(record_name=record_name, scene_name=folder.name, scene_id=scene_id,
                            frame_in_scene=frame, global_frame=int(num_samples[0]),

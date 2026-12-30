@@ -1,13 +1,13 @@
 # Third-party detector files
 
-The evaluation scores decoded RADIal cubes with **FFTRadNet** (Rebut et al., CVPR 2022), frozen, with its official weights. The official-test run also scores some reconstructions with **AdaRadar's retrained 4-bit FFTRadNet** (Park, Chun and Seok, CVPR 2026). These files belong to their authors and are not committed here:
+The evaluation scores decoded RADIal cubes with **FFTRadNet** (Rebut et al., CVPR 2022), frozen, with its official weights. The runs also score the reconstructions with **AdaRadar's retrained 4-bit FFTRadNet** (Park, Chun and Seok, CVPR 2026). These files belong to their authors and are not committed here:
 
 | File the code loads | Source | Needed by |
 |---|---|---|
-| `FFTRadNet.py` | `FFTRadNet/model/FFTRadNet.py` in https://github.com/valeoai/RADIal | `tools/radial_ppo_tuned_gpu`, `tools/radial_official_test_gpu` |
-| `config_FFTRadNet_192_56.json` | `FFTRadNet/config/config_FFTRadNet_192_56.json` in the same repository | `tools/radial_ppo_tuned_gpu`, `tools/radial_official_test_gpu` |
-| `fftradnet_state_dict.pt` | made from `FFTRadNet_RA_192_56_epoch78_loss_172.8239_AP_0.9813.pth`, linked as "pre-trained models" in `FFTRadNet/README.md` of the RADIal repository | `tools/radial_ppo_tuned_gpu`, `tools/radial_official_test_gpu` |
-| `adaradar_4bit_state_dict.pt` | made from `FFTRadNet_pretrained_4bit.pth`, linked as "pretrained weights" in the README of https://github.com/jp4327/adaradar | `tools/radial_official_test_gpu` only |
+| `FFTRadNet.py` | `FFTRadNet/model/FFTRadNet.py` in https://github.com/valeoai/RADIal | all RADIal packages |
+| `config_FFTRadNet_192_56.json` | `FFTRadNet/config/config_FFTRadNet_192_56.json` in the same repository | all RADIal packages |
+| `fftradnet_state_dict.pt` | made from `FFTRadNet_RA_192_56_epoch78_loss_172.8239_AP_0.9813.pth`, linked as "pre-trained models" in `FFTRadNet/README.md` of the RADIal repository | all RADIal packages |
+| `adaradar_4bit_state_dict.pt` | made from `FFTRadNet_pretrained_4bit.pth`, linked as "pretrained weights" in the README of https://github.com/jp4327/adaradar | `tools/radial_full_gpu`, `tools/radial_official_test_gpu` |
 
 The RADIal repository has no license file, so we do not redistribute its code or weights. AdaRadar's repository is Apache-2.0. We link to its weights instead of copying them, so the provenance stays with the authors.
 
@@ -17,7 +17,7 @@ The RADIal repository has no license file, so we do not redistribute its code or
 python scripts/setup_third_party.py \
     --radial-repo /path/to/RADIal \
     --fftradnet-checkpoint /path/to/FFTRadNet_RA_192_56_epoch78_loss_172.8239_AP_0.9813.pth \
-    --adaradar-checkpoint /path/to/FFTRadNet_pretrained_4bit.pth      # needed by the official-test run only
+    --adaradar-checkpoint /path/to/FFTRadNet_pretrained_4bit.pth
 ```
 
 What the script does:

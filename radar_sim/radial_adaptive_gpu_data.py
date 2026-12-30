@@ -116,7 +116,9 @@ def prepare_dataset(root, reference) -> AdaptiveRadialDataset:
     for (recording, frame), flags in group.iterrows():
         name = f"{recording}_frame_{int(frame):06d}"
         if bool(flags.explicit_negative) and bool(flags.evaluable_object):
-            raise ValueError(f"Conflicting no-object sentinel and evaluable objects at {name}")
+            if name in set(dataset.complete_index.record_name):
+                raise ValueError(f"Conflicting no-object sentinel and evaluable objects at {name}")
+            continue  # the dataset already excluded this contradictory frame; see its audit
         if bool(flags.explicit_negative):
             explicit_negative.add(name)
         elif not bool(flags.evaluable_object):

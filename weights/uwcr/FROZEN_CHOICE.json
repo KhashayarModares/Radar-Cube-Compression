@@ -1,0 +1,31 @@
+{
+ "revision": "uw.full.1.0.0-radial-method-equal-rates-with-adaradar-and-retrained-ecdq",
+ "arm": 0,
+ "update": 800,
+ "robust_new_weight": 2.0,
+ "checkpoint": "checkpoints/arm_0_update_0800.pt",
+ "checkpoint_sha256": "ae61120a3d41dca5e1948a1e9236acda0624f4134c7973b537e96eb7f34e70fd",
+ "normalizer": "feature_normalizer.pt",
+ "normalizer_sha256": "e2bd77cc0b777e731c6a60109dcd5599752d1ab001fc10334c5db9e25d701c7d",
+ "features": 23,
+ "context_model": "entropy_model_uwcr.pt",
+ "context_model_sha256": "2f3de33080367bbe0769846d16042933c071d7a487620a7bafcadab983139adf",
+ "context": {
+  "start": "radial",
+  "val_bits_per_symbol": 0.7370244747400284,
+  "radial_val_bits_per_symbol": 0.7572591775655746,
+  "sha256": "2f3de33080367bbe0769846d16042933c071d7a487620a7bafcadab983139adf"
+ },
+ "uniform_q": {
+  "r50": 5,
+  "r25": 5,
+  "r12p57": 5,
+  "r8": 5,
+  "r4": 6,
+  "r2": 6
+ },
+ "wins": 24,
+ "log_cost_ratio": -0.25734276895896807,
+ "selection_rule": "On VALIDATION at the six rates of AdaRadar on the same frames: most wins over AdaRadar in labels kept, robust detections kept, robust false peaks and RD error (a label tie counts as a win), then the lowest mean log ratio of the detection cost to the best uniform allocation at the same rate, then the earlier arm and update.",
+ "test_used_for_selection": false
+}

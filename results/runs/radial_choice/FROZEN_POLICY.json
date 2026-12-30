@@ -1,0 +1,22 @@
+{
+  "revision": "full.1.2.0-adaradar-split-prune-before-q-equal-rates-excess-noise-decoder",
+  "arm": 2,
+  "update": 800,
+  "checkpoint": "checkpoints/arm_2_update_0800.pt",
+  "checkpoint_sha256": "8973f3d116f9ca84acb021ef29e1cdb3fdd822e700f25ebb8f649eec6650e96c",
+  "normalizer": "feature_normalizer.pt",
+  "normalizer_sha256": "323498bfd1bbef7ea4add8463372298fcd921c38133034b72af08fe9b3d87dbb",
+  "trained_in": "<workspace>/outputs/radial_full_20261229T120608221Z",
+  "uniform_q": {
+    "0p46": 4,
+    "0p82": 4,
+    "1p45": 5,
+    "2p11": 5,
+    "3p63": 5,
+    "4p73": 6
+  },
+  "wins": 24,
+  "log_cost_ratio": -0.14345796915365264,
+  "selection_rule": "On VALIDATION at the six rates of AdaRadar on the same cubes: most wins over AdaRadar in labels kept, robust detections kept, robust false peaks and RD error (a label tie counts as a win), then the lowest mean log ratio of the detection cost to the best uniform allocation at the same rate, then the earlier arm and update.",
+  "test_used_for_selection": false
+}

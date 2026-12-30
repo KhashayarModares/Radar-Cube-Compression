@@ -2,7 +2,7 @@
 
 The experiments score decoded RADIal cubes with FFTRadNet (Rebut et al., CVPR 2022). Its model code, its config and its
 trained weights come from the authors' repository (https://github.com/valeoai/RADIal), which has no license file, so they
-are not committed here. The official-test run also scores AdaRadar's retrained 4-bit FFTRadNet (https://github.com/jp4327/adaradar).
+are not committed here. The RADIal runs also score with AdaRadar's retrained 4-bit FFTRadNet (https://github.com/jp4327/adaradar).
 This script verifies the files you downloaded, converts each checkpoint into the weights-only state dict the code loads, and
 copies everything into every package folder listed in scripts/third_party_slots.json.
 
@@ -135,7 +135,7 @@ def main(argv=None):
     parser.add_argument('--fftradnet-checkpoint', type=Path, required=True,
                         help='FFTRadNet_RA_192_56_epoch78_loss_172.8239_AP_0.9813.pth from the RADIal README link')
     parser.add_argument('--adaradar-checkpoint', type=Path,
-                        help='FFTRadNet_pretrained_4bit.pth from the AdaRadar README link (official-test run only)')
+                        help='FFTRadNet_pretrained_4bit.pth from the AdaRadar README link (needed by the RADIal test and training runs)')
     parser.add_argument('--force', action='store_true', help='continue when a downloaded file has a different hash')
     args = parser.parse_args(argv)
 
@@ -168,7 +168,7 @@ def main(argv=None):
     print('  ' + ', '.join(f'{k}: {v} folders' for k, v in placed.items()))
     missing = [s['destination'] for s in slots if not (ROOT/s['destination']).exists()]
     if missing:
-        print('Not placed (the AdaRadar checkpoint is needed only by the official-test run):')
+        print('Not placed (the RADIal test and training runs also need the AdaRadar checkpoint):')
         for m in missing:
             print('  ' + m)
     print('Done.')

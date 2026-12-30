@@ -50,20 +50,20 @@
 \node[tag] at (7.2,26.2) {Raw IQ $X$};
 \node[block, minimum width=17mm, minimum height=10.8mm] (fft) at (26.8,28.95) {RD FFT and\\spectral tiles};
 \node[block, minimum width=15.5mm, minimum height=10.8mm] (prune) at (54,28.95) {Pruning,\\shared mask};
-\node[block, minimum width=17mm, minimum height=10.8mm] (quant) at (73.5,28.95) {Dithered\\quantization,\\step $\widehat\sigma_b 2^{6-q_b}$};
+\node[block, minimum width=17mm, minimum height=10.8mm] (quant) at (73.5,28.95) {Dithered\\quantization,\\step $\Delta_b$};
 \node[block, minimum width=12mm, minimum height=10.8mm] (code) at (92,28.95) {Entropy\\coding};
 \node[block, minimum width=18.5mm, minimum height=10.8mm] (decode) at (132.25,28.95) {Entropy\\decoding,\\dequantization};
-\node[block, minimum width=16.5mm, minimum height=10.8mm] (fill) at (154.25,28.95) {Noise filling,\\power $P_b$};
-\node[block, minimum width=12mm, minimum height=10.8mm] (ifft) at (173,28.95) {Inverse\\FFT};
+\node[block, minimum width=16.5mm, minimum height=10.8mm] (fill) at (154.25,28.95) {Power\\matching,\\noise filling};
+\node[block, minimum width=12mm, minimum height=10.8mm] (ifft) at (173,28.95) {Inverse\\RD FFT};
 \draw[flow] (10.6,30.6) -- (18.3,30.6);
 \draw[flow] (fft) -- node[tag, above, yshift=.3mm] {$Z$} (prune);
-\draw[flow] (prune) -- (quant);
-\draw[flow] (quant) -- (code);
+\draw[flow] (prune) -- node[tag, above, yshift=.3mm] {$z$} (quant);
+\draw[flow] (quant) -- node[tag, above, yshift=.3mm] {$i$} (code);
 \draw[link] (code) -- (decode);
 \node[tag, align=center] at (110.5,33.6) {Rate-limited\\link};
-\node[tag, align=center, anchor=north] at (110.5,27.8) {$R\le R_{\max}$\\Side information:\\$\widehat\sigma_b,\rho_b,q_b,P_b$,\\mask};
-\draw[flow] (decode) -- (fill);
-\draw[flow] (fill) -- (ifft);
+\node[tag, align=center, anchor=north] at (110.5,27.8) {$R\le R_{\max}$\\Coded $i$, masks,\\side information\\$\Delta_b,\rho_b,P_b$};
+\draw[flow] (decode) -- node[tag, above, yshift=.3mm] {$\widehat z$} (fill);
+\draw[flow] (fill) -- node[tag, above, yshift=.3mm] {$\widehat Z$} (ifft);
 
 % Output and detection
 \iqcube{172.6}{14.6}{black}
@@ -85,7 +85,7 @@
 \draw[control] (47,13.25) -- (42,13.25);
 \node[tag] at (44.5,21.2) {12 iterations};
 \draw[control] (actor) -- (budget);
-\draw[control] (actor) -- node[tag, right, xshift=.4mm] {$\rho_b$} (prune);
+\draw[control] (67.5,18.85) -- (67.5,21.2) -- node[tag, below, yshift=.1mm] {$\rho_b$} (58,21.2) -- (58,23.55);
 \draw[control] (budget) -- node[tag, right, xshift=.4mm] {$q_b$} (quant);
 \draw[control] (92,23.55) -- (92,14.85) -- (budget);
 \node[tag, right, xshift=.4mm] at (92,19) {$R$};

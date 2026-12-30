@@ -1,0 +1,66 @@
+{
+  "predictions": {
+    "P1": "at each of its six rates AdaRadar is beaten on labels, robust detections, robust false peaks, RD error, mAP and F1 (official network)"
+  },
+  "passed": {
+    "P1": false
+  },
+  "detail": {
+    "P1": {
+      "0p46": {
+        "labels": true,
+        "robust": true,
+        "false": true,
+        "rd": true,
+        "mAP": true,
+        "F1": true,
+        "rate_not_above": true
+      },
+      "0p82": {
+        "labels": true,
+        "robust": true,
+        "false": true,
+        "rd": true,
+        "mAP": true,
+        "F1": true,
+        "rate_not_above": true
+      },
+      "1p45": {
+        "labels": true,
+        "robust": true,
+        "false": true,
+        "rd": true,
+        "mAP": true,
+        "F1": true,
+        "rate_not_above": true
+      },
+      "2p11": {
+        "labels": true,
+        "robust": true,
+        "false": true,
+        "rd": true,
+        "mAP": false,
+        "F1": true,
+        "rate_not_above": true
+      },
+      "3p63": {
+        "labels": true,
+        "robust": true,
+        "false": true,
+        "rd": true,
+        "mAP": false,
+        "F1": true,
+        "rate_not_above": true
+      },
+      "4p73": {
+        "labels": true,
+        "robust": true,
+        "false": true,
+        "rd": true,
+        "mAP": true,
+        "F1": true,
+        "rate_not_above": true
+      }
+    }
+  }
+}

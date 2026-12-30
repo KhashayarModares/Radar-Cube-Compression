@@ -1,0 +1,8 @@
+{
+  "completed": true,
+  "checkpoint": "policy.pt",
+  "checkpoint_sha256": "8973f3d116f9ca84acb021ef29e1cdb3fdd822e700f25ebb8f649eec6650e96c",
+  "source": "full.1.2.0-adaradar-split-prune-before-q-equal-rates-excess-noise-decoder",
+  "trained_in_this_run": false,
+  "test_used_for_selection": false
+}

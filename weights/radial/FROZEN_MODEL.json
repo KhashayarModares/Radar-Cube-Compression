@@ -1,8 +1,8 @@
 {
   "completed": true,
-  "checkpoint": "arm_0_update_0336.pt",
-  "checkpoint_sha256": "51a26f950a62a9fbdfb80c54cd965a9bf0d96a736fbf5677bebbac4e15c46df2",
-  "source": "tuned.1.0.0-v12-40-model-radial-reward-bounds-prices",
+  "checkpoint": "policy.pt",
+  "checkpoint_sha256": "8973f3d116f9ca84acb021ef29e1cdb3fdd822e700f25ebb8f649eec6650e96c",
+  "source": "full.1.2.0-adaradar-split-prune-before-q-equal-rates-excess-noise-decoder",
   "trained_in_this_run": false,
   "test_used_for_selection": false
 }
